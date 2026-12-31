@@ -46,7 +46,8 @@
   @keyframes pop { 0% { transform: translateY(0) scale(1); opacity: 1; } 100% { transform: translateY(-70px) scale(1.15); opacity: 0; } }
   .art { width: 100%; aspect-ratio: 3 / 2; background: #f7f5ee; border-radius: 14px; margin-bottom: 10px; display: flex; justify-content: center; overflow: hidden; }
   .art .sq { position: relative; height: 100%; aspect-ratio: 1 / 1; background-size: cover; background-position: center; container-type: size; }
-  .art .bubble-text { position: absolute; top: 5%; left: 50%; transform: translateX(-50%); width: 56%; height: 14%; display: flex; align-items: center; justify-content: center; font-size: 9cqh; font-weight: 700; color: #1d1d1f; white-space: nowrap; }
+  /* 白文字＋黒の縁取り。どんな色の背景でも読めるように */
+  .art .bubble-text { position: absolute; top: 3%; left: 50%; transform: translateX(-50%); width: 80%; height: 13%; display: flex; align-items: center; justify-content: center; font-size: 8cqh; font-weight: 900; color: #fff; white-space: nowrap; text-shadow: -.07em -.07em 0 #000, .07em -.07em 0 #000, -.07em .07em 0 #000, .07em .07em 0 #000, 0 .1em .12em rgba(0,0,0,.5); }
   .undo { border: none; background: #4a1c6b; color: #fff; border-radius: 12px; padding: 4px 10px; font-size: 12px; font-weight: 600; }
   .spk-toggle { border: none; background: #e5e5ea; color: #1d1d1f; border-radius: 12px; padding: 4px 10px; font-size: 12px; font-weight: 600; }
   .body .meaning { font-size: 24px; font-weight: 700; line-height: 1.5; color: #0071e3; }
@@ -246,19 +247,19 @@
     easy:  function () { tone(660, 660, "triangle", 0.12, 0.35); tone(990, 990, "triangle", 0.2, 0.35, 0.1); } // ピロリン
   };
 
-  // ---------- イラスト（1枚のシートを4分割して使う） ----------
-  // 1枚ずつの画像を枠いっぱいに表示する
-  var POS = ["50% 50%"];
-  var CHEER = [];   // クリアしたとき: 喜ぶパンダ
-  ["img/panda-celebrate.jpg"].forEach(function (src) {
-    POS.forEach(function (p) { CHEER.push({ src: src, pos: p }); });
-  });
-  var CHEER_NG = POS.map(function (p) { return { src: "img/panda-encourage.jpg", pos: p }; });   // クリアしなかったとき: 励ますパンダ
+  // ---------- イラスト（img/win/01〜, img/lose/01〜 の1枚ずつからランダムに出す） ----------
+  function pics(folder, n) {
+    var a = [];
+    for (var i = 1; i <= n; i++) a.push("img/" + folder + "/" + ("0" + i).slice(-2) + ".jpg");
+    return a;
+  }
+  var CHEER = pics("win", 12);      // クリアしたとき: 喜ぶ動物たち
+  var CHEER_NG = pics("lose", 16);  // クリアしなかったとき: 励ます動物たち
   function art(list, texts) {
-    var pick = list[Math.floor(Math.random() * list.length)];
+    var src = list[Math.floor(Math.random() * list.length)];
     var t = texts[Math.floor(Math.random() * texts.length)];
     return el("div", { class: "art" }, [
-      el("div", { class: "sq", style: "background-image:url('" + pick.src + "')" }, [el("div", { class: "bubble-text", text: t })]),
+      el("div", { class: "sq", style: "background-image:url('" + src + "')" }, [el("div", { class: "bubble-text", text: t })]),
     ]);
   }
   var WIN_TEXTS = ["正解！", "すごい！", "その調子！", "やったね！", "天才！", "ばっちり！", "ぴんぽーん！", "大正解！", "お見事！", "すばらしい！", "完璧！", "さすが！", "えらい！", "やるね！", "ナイス！", "最高！", "大当たり！", "すてき！", "花丸！", "やったぁ！"];
