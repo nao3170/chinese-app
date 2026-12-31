@@ -4,5 +4,13 @@
   "start_url": "./index.html",
   "display": "standalone",
   "background_color": "#f5f5f7",
-  "theme_color": "#ffffff"
+  "theme_color": "#ffffff",
+  "icons": [
+    {
+      "src": "img/panda-icon.jpg",
+      "sizes": "any",
+      "type": "image/jpeg",
+      "purpose": "any"
+    }
+  ]
 }
